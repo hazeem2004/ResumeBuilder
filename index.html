@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Resume | Create a Standout Professional Resume</title>
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+    
+    <!-- Top Nav/Control Bar -->
+    <header class="app-header">
+      <div class="logo-area">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <line x1="10" y1="9" x2="8" y2="9"/>
+        </svg>
+        <h1>Aura<span>Resume</span></h1>
+      </div>
+      <div class="actions-area">
+        <button id="btn-load-sample" class="btn btn-secondary">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Load Sample
+        </button>
+        <button id="btn-clear" class="btn btn-danger">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+          Clear
+        </button>
+        <button id="btn-export-json" class="btn btn-secondary">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Backup JSON
+        </button>
+        <label for="input-import-json" class="btn btn-secondary label-btn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Import JSON
+        </label>
+        <input type="file" id="input-import-json" accept=".json" style="display: none;">
+        <button id="btn-print" class="btn btn-primary">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Download PDF
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Splitter -->
+    <main class="workspace">
+      
+      <!-- Left Area: Editor Panel -->
+      <section class="editor-pane">
+        
+        <!-- Section: Customizer Toolbar -->
+        <div class="accordion-item active">
+          <div class="accordion-header">
+            <h3>Layout & Design Controls</h3>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="accordion-content">
+            <div class="customizer-grid">
+              
+              <div class="control-group">
+                <label for="select-template">Resume Template</label>
+                <select id="select-template">
+                  <option value="modern" selected>Modern Professional (Split Layout)</option>
+                  <option value="classic">Minimalist Classic (Traditional Centered)</option>
+                  <option value="creative">Creative Tech (Timeline & Badges)</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="color-theme">Accent Theme Color</label>
+                <div class="color-picker-wrapper">
+                  <input type="color" id="color-theme" value="#2563eb">
+                  <span id="color-hex-value">#2563eb</span>
+                  <div class="preset-colors">
+                    <button class="preset-color-btn" style="background-color: #2563eb;" data-color="#2563eb"></button>
+                    <button class="preset-color-btn" style="background-color: #0f766e;" data-color="#0f766e"></button>
+                    <button class="preset-color-btn" style="background-color: #be185d;" data-color="#be185d"></button>
+                    <button class="preset-color-btn" style="background-color: #4f46e5;" data-color="#4f46e5"></button>
+                    <button class="preset-color-btn" style="background-color: #1e293b;" data-color="#1e293b"></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label for="select-font">Typography Family</label>
+                <select id="select-font">
+                  <option value="Inter">Inter (Sleek & Clean)</option>
+                  <option value="Outfit">Outfit (Geometric & Premium)</option>
+                  <option value="Lora">Lora (Elegant Editorial Serif)</option>
+                  <option value="Playfair Display">Playfair & Inter (Modern Contrast)</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="range-font-size">Resume Font Size (<span id="val-font-size">14</span>px)</label>
+                <input type="range" id="range-font-size" min="11" max="18" value="14" step="0.5">
+              </div>
+
+              <div class="control-group">
+                <label for="range-spacing">Section Spacing (<span id="val-spacing">15</span>px)</label>
+                <input type="range" id="range-spacing" min="8" max="30" value="15" step="1">
+              </div>
+
+              <div class="control-group">
+                <label for="range-margins">Page Margins (<span id="val-margins">20</span>mm)</label>
+                <input type="range" id="range-margins" min="10" max="35" value="20" step="1">
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Personal Info -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h3>Personal Information</h3>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="accordion-content">
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="input-name">Full Name</label>
+                <input type="text" id="input-name" placeholder="John Doe">
+              </div>
+              <div class="form-group full-width">
+                <label for="input-title">Professional Title</label>
+                <input type="text" id="input-title" placeholder="Senior Frontend Engineer">
+              </div>
+              <div class="form-group">
+                <label for="input-email">Email Address</label>
+                <input type="email" id="input-email" placeholder="john.doe@example.com">
+              </div>
+              <div class="form-group">
+                <label for="input-phone">Phone Number</label>
+                <input type="text" id="input-phone" placeholder="+1 (555) 019-2834">
+              </div>
+              <div class="form-group">
+                <label for="input-location">Location (City, Country)</label>
+                <input type="text" id="input-location" placeholder="San Francisco, CA">
+              </div>
+              <div class="form-group">
+                <label for="input-website">Personal Website / Portfolio</label>
+                <input type="text" id="input-website" placeholder="johndoe.dev">
+              </div>
+              <div class="form-group">
+                <label for="input-github">GitHub Profile URL (optional)</label>
+                <input type="text" id="input-github" placeholder="github.com/johndoe">
+              </div>
+              <div class="form-group">
+                <label for="input-linkedin">LinkedIn Profile URL (optional)</label>
+                <input type="text" id="input-linkedin" placeholder="linkedin.com/in/johndoe">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Summary -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h3>Professional Summary</h3>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="accordion-content">
+            <div class="form-group full-width">
+              <label for="input-summary">Describe your key achievements, skills, and goals</label>
+              <textarea id="input-summary" rows="5" placeholder="Passionate and results-driven software engineer with 5+ years of experience..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Work Experience -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h3>Work Experience</h3>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="accordion-content">
+            <div id="list-experience" class="dynamic-list-container">
+              <!-- Dynamically populated work items -->
+            </div>
+            <button class="btn btn-add" id="btn-add-experience">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Work Experience
+            </button>
+          </div>
+        </div>
+
+        <!-- Section: Education -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h3>Education</h3>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="accordion-content">
+            <div id="list-education" class="dynamic-list-container">
+              <!-- Dynamically populated education items -->
+            </div>
+            <button class="btn btn-add" id="btn-add-education">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Education
+            </button>
+          </div>
+        </div>
+
+        <!-- Section: Projects -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h3>Projects</h3>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="accordion-content">
+            <div id="list-projects" class="dynamic-list-container">
+              <!-- Dynamically populated project items -->
+            </div>
+            <button class="btn btn-add" id="btn-add-project">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Project
+            </button>
+          </div>
+        </div>
+
+        <!-- Section: Skills -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h3>Skills & Proficiencies</h3>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="accordion-content">
+            <div id="list-skills" class="dynamic-list-container">
+              <!-- Dynamically populated skill lists -->
+            </div>
+            <button class="btn btn-add" id="btn-add-skills">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Skill Category
+            </button>
+          </div>
+        </div>
+
+        <!-- Section: Certifications & Other -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <h3>Certifications & Other</h3>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="accordion-content">
+            <div id="list-certifications" class="dynamic-list-container">
+              <!-- Dynamically populated certification items -->
+            </div>
+            <button class="btn btn-add" id="btn-add-certification">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Certification / Honor
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Right Area: Live Preview Paper Page -->
+      <section class="preview-pane">
+        <div class="preview-outer-wrap">
+          <!-- The simulated sheet of paper -->
+          <div id="resume-paper" class="paper-page select-template-modern">
+            <!-- Content gets injected dynamically by app.js -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="app.js"></script>
+</body>
+</html>
